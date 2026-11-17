@@ -21,9 +21,441 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="/src/styles.css" />
   </head>
-  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-emerald-900 selection:text-white">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body>
+    <!-- ===================================================================
+         1. LOGIN PAGE VIEW (Separated Centered Card Layout)
+         =================================================================== -->
+    <section id="login-page" class="login-shell" aria-label="Student Login">
+      <header class="login-header">
+        <div class="login-brand-row">
+          <div class="brand-crest" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M20 4L33 9.5V19.5C33 27.6 27.4 34.4 20 36.5C12.6 34.4 7 27.6 7 19.5V9.5L20 4Z"
+                stroke="#FACC15"
+                stroke-width="2.2"
+              />
+              <path
+                d="M20 11V28M14 17.5C14 14.5 16.7 12.5 20 12.5C23.3 12.5 26 14.5 26 17.5C26 20.8 22.8 22.8 20 25"
+                stroke="#FFFFFF"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+          <div class="login-brand-text">
+            <p class="login-brand-kicker">Isabela State University</p>
+            <h1 class="login-brand-title">ISU-ROXAS ENROLLMENT</h1>
+          </div>
+        </div>
+        <p class="login-brand-subtitle">
+          Official student enrollment, class schedule, and academic records portal for the Roxas Campus.
+        </p>
+      </header>
+
+      <main class="login-main">
+        <div class="login-card">
+          <div class="login-card-accent"></div>
+          <div class="login-card-body">
+            <!-- Standard Gmail Login Panel -->
+            <div id="login-panel">
+              <h2 class="card-heading">LOG-IN VIA GMAIL</h2>
+              <p class="card-subtext">Sign in using your registered university Gmail account.</p>
+
+              <form id="login-form" class="form-stack" novalidate>
+                <div>
+                  <div class="field-label-row">
+                    <label for="login-gmail" class="field-label">GMAIL</label>
+                    <div class="tooltip-wrap">
+                      <button
+                        type="button"
+                        id="gmail-info-btn"
+                        class="tooltip-trigger"
+                        aria-label="Gmail account information"
+                        aria-expanded="false"
+                      >
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <circle cx="12" cy="12" r="10"></circle>
+                          <line x1="12" y1="8" x2="12" y2="12"></line>
+                          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                        <span>Note</span>
+                      </button>
+                      <div id="gmail-tooltip" class="tooltip-bubble" role="tooltip" hidden>
+                        Make sure to use your given Gmail.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="input-wrap">
+                    <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                    </svg>
+                    <input
+                      id="login-gmail"
+                      type="email"
+                      autocomplete="email"
+                      class="text-input has-left-icon"
+                      placeholder="for example: Juandelacruz@gmail.com"
+                    />
+                  </div>
+
+                  <p class="helper-note">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <path d="M12 16v-4"></path>
+                      <path d="M12 8h.01"></path>
+                    </svg>
+                    <span>Make sure to use your given Gmail.</span>
+                  </p>
+                  <p id="login-email-error" class="field-error" role="alert" hidden></p>
+                </div>
+
+                <div>
+                  <label for="login-password" class="field-label">PASSWORD</label>
+                  <div class="input-wrap">
+                    <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"></path>
+                      <path d="m21 2-9.6 9.6"></path>
+                      <circle cx="7.5" cy="15.5" r="5.5"></circle>
+                    </svg>
+                    <input
+                      id="login-password"
+                      type="password"
+                      autocomplete="current-password"
+                      class="text-input has-left-icon has-right-btn"
+                      placeholder="Enter your portal password"
+                    />
+                    <button
+                      type="button"
+                      id="toggle-password-btn"
+                      class="password-toggle"
+                      aria-label="Show password"
+                      aria-pressed="false"
+                    >
+                      <svg id="eye-off-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path>
+                        <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path>
+                        <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path>
+                        <line x1="2" x2="22" y1="2" y2="22"></line>
+                      </svg>
+                      <svg id="eye-on-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                      </svg>
+                    </button>
+                  </div>
+                  <p id="login-password-error" class="field-error" role="alert" hidden></p>
+                </div>
+
+                <button type="submit" class="btn-primary">LOG IN</button>
+              </form>
+
+              <div class="login-footer-links">
+                <p class="forgot-prompt">
+                  If you cannot remember the password:
+                  <button type="button" id="open-forgot-btn" class="link-btn">TAP HERE</button>
+                </p>
+                <div>
+                  <button type="button" id="fill-demo-btn" class="demo-link-btn">
+                    Fill student demo account (magbualdarwin@gmail.com)
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Forgot Password Recovery Panel -->
+            <div id="forgot-panel" hidden>
+              <div class="recovery-topbar">
+                <button type="button" id="back-to-login-btn" class="back-btn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m12 19-7-7 7-7"></path>
+                    <path d="M19 12H5"></path>
+                  </svg>
+                  <span>Back to Log In</span>
+                </button>
+                <span class="recovery-badge-text">Password Recovery</span>
+              </div>
+
+              <div class="attention-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                  <path d="M12 9v4"></path>
+                  <path d="M12 17h.01"></path>
+                </svg>
+                <p>
+                  ATTENTION! Make sure to input the words correctly and no errors, double check it before proceeding. Are you sure you inserted the correct data for yourself?
+                </p>
+              </div>
+
+              <div id="recovery-success-panel" class="recovery-success-box" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+                <h3>Identity Verified</h3>
+                <p id="recovery-success-copy"></p>
+                <button type="button" id="return-after-recovery-btn" class="btn-primary">
+                  Return to Login
+                </button>
+              </div>
+
+              <form id="recovery-form" class="form-stack" novalidate>
+                <div>
+                  <label for="recovery-mobile" class="field-label">MOBILE NUMBER</label>
+                  <div class="input-wrap">
+                    <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                    <input
+                      id="recovery-mobile"
+                      type="tel"
+                      inputmode="tel"
+                      class="text-input has-left-icon tabular-nums"
+                      placeholder="09XX XXX XXXX"
+                    />
+                  </div>
+                  <p id="recovery-mobile-error" class="field-error" role="alert" hidden></p>
+                </div>
+
+                <div>
+                  <label for="recovery-lrn" class="field-label">LAST 4 DIGIT OF YOUR LRN</label>
+                  <input
+                    id="recovery-lrn"
+                    type="text"
+                    inputmode="numeric"
+                    maxlength="4"
+                    class="text-input is-mono tabular-nums"
+                    placeholder="e.g. 4829"
+                  />
+                  <p id="recovery-lrn-error" class="field-error" role="alert" hidden></p>
+                </div>
+
+                <div>
+                  <div class="field-label-row">
+                    <label for="recovery-code" class="field-label">CODE</label>
+                    <button type="button" id="send-code-btn" class="send-code-btn">
+                      Send Verification Code
+                    </button>
+                  </div>
+                  <div class="input-wrap">
+                    <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path>
+                      <path d="m9 12 2 2 4-4"></path>
+                    </svg>
+                    <input
+                      id="recovery-code"
+                      type="text"
+                      class="text-input has-left-icon is-mono tabular-nums"
+                      placeholder="Enter SMS verification code"
+                    />
+                  </div>
+                  <p id="recovery-code-error" class="field-error" role="alert" hidden></p>
+                  <p id="sent-code-hint" class="code-hint" hidden></p>
+                </div>
+
+                <p class="info-notice-box">
+                  A CODE WILL APPEAR FROM THE TEXT YOU'VE BEEN SENT. PLEASE BE PATIENT AS WE WERE SENDING THE CODE FROM YOUR NUMBER.
+                </p>
+
+                <button type="submit" class="btn-primary">OKAY / PROCEED</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="login-page-footer">
+        Isabela State University · Roxas Campus · SMART-Green University Portal
+      </footer>
+    </section>
+
+    <!-- ===================================================================
+         2. INTERNAL PORTAL VIEW (DASHBOARD, GRADES & SCHEDULE, & SECTIONS)
+         =================================================================== -->
+    <div id="portal-page" class="portal-shell" hidden>
+      <!-- Desktop Fixed Sidebar -->
+      <aside class="sidebar sidebar-desktop" aria-label="Sidebar navigation">
+        <div class="sidebar-brand">
+          <div class="sidebar-brand-left">
+            <div class="sidebar-logo-badge" aria-hidden="true">ISU</div>
+            <div>
+              <p class="sidebar-brand-kicker">ISU-ROXAS</p>
+              <p class="sidebar-brand-title">ENROLLMENT</p>
+            </div>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Portal sections" data-nav-container="desktop"></nav>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-campus-meta">
+            <p class="sidebar-campus-label">Active Campus</p>
+            <p class="sidebar-campus-value" data-active-campus-label>ISU · Roxas</p>
+          </div>
+          <button type="button" class="nav-item-btn" data-logout-btn>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" x2="9" y1="12" y2="12"></line>
+            </svg>
+            <span>Sign Out</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Mobile Slide-Over Drawer -->
+      <div id="mobile-drawer-overlay" class="mobile-drawer-overlay" hidden>
+        <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+        <aside class="sidebar mobile-drawer-panel" aria-label="Mobile navigation">
+          <div class="sidebar-brand">
+            <div class="sidebar-brand-left">
+              <div class="sidebar-logo-badge" aria-hidden="true">ISU</div>
+              <div>
+                <p class="sidebar-brand-kicker">ISU-ROXAS</p>
+                <p class="sidebar-brand-title">ENROLLMENT</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              id="close-mobile-menu-btn"
+              class="sidebar-close-btn"
+              aria-label="Close navigation menu"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18"></path>
+                <path d="m6 6 12 12"></path>
+              </svg>
+            </button>
+          </div>
+
+          <nav class="sidebar-nav" aria-label="Mobile portal sections" data-nav-container="mobile"></nav>
+
+          <div class="sidebar-footer">
+            <div class="sidebar-campus-meta">
+              <p class="sidebar-campus-label">Active Campus</p>
+              <p class="sidebar-campus-value" data-active-campus-label>ISU · Roxas</p>
+            </div>
+            <button type="button" class="nav-item-btn" data-logout-btn>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" x2="9" y1="12" y2="12"></line>
+              </svg>
+              <span>Sign Out</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Main Column -->
+      <div class="portal-main-column">
+        <header class="portal-topbar">
+          <div class="portal-topbar-inner">
+            <div class="portal-profile-left">
+              <button
+                type="button"
+                id="open-mobile-menu-btn"
+                class="hamburger-btn"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="4" x2="20" y1="12" y2="12"></line>
+                  <line x1="4" x2="20" y1="6" y2="6"></line>
+                  <line x1="4" x2="20" y1="18" y2="18"></line>
+                </svg>
+              </button>
+
+              <div class="user-avatar-circle" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+              </div>
+
+              <div style="min-width: 0;">
+                <h1 id="topbar-welcome" class="profile-welcome">Welcome, Darwin!</h1>
+                <div class="profile-meta-line">
+                  <span id="topbar-email">magbualdarwin@gmail.com</span>
+                  <span aria-hidden="true">·</span>
+                  <span id="topbar-student-number" class="profile-student-num tabular-nums">25-0182</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="portal-topbar-right">
+              <span id="topbar-semester">2nd Semester, AY 2026–2027</span>
+              <span aria-hidden="true">·</span>
+              <span id="topbar-campus" class="topbar-campus-name">Roxas Campus</span>
+            </div>
+          </div>
+        </header>
+
+        <main class="portal-content-wrap">
+          <div id="portal-main-content" class="portal-container"></div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Grade Breakdown Modal -->
+    <div
+      id="grade-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="grade-modal-title"
+      hidden
+    >
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <p id="grade-modal-kicker" class="modal-kicker tabular-nums"></p>
+            <h3 id="grade-modal-title" class="modal-title"></h3>
+            <p id="grade-modal-subtitle" class="modal-subtitle"></p>
+          </div>
+          <button
+            type="button"
+            id="close-grade-modal-x"
+            class="modal-close-btn"
+            aria-label="Close grade details"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div class="modal-summary-row">
+            <div>
+              <p class="summary-label">Current Standing</p>
+              <p id="grade-modal-standing" class="modal-grade-big tabular-nums"></p>
+            </div>
+            <div class="modal-schedule-col">
+              <p class="summary-label">Class Schedule</p>
+              <p id="grade-modal-schedule" class="summary-value"></p>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="breakdown-heading">GRADING PERIOD BREAKDOWN</h4>
+            <div id="grade-modal-breakdown" class="breakdown-list"></div>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" id="close-grade-modal-btn" class="btn-primary btn-primary-inline">
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/js/main.js"></script>
   </body>
 </html>

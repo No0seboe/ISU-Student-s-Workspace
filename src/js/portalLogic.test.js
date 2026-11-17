@@ -7,8 +7,8 @@ import {
   validateGmailAddress,
   validateLoginForm,
   validateRecoveryForm,
-} from './portalLogic';
-import { ENROLLED_COURSES } from '../data/portalData';
+} from './portalLogic.js';
+import { ENROLLED_COURSES } from './data.js';
 
 test('validateGmailAddress accepts valid @gmail.com emails and rejects non-gmail', () => {
   assert.equal(validateGmailAddress('magbualdarwin@gmail.com'), true);

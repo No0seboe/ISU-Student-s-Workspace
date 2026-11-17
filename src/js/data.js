@@ -1,14 +1,4 @@
-import type {
-  ApplicationRequirement,
-  CampusGroup,
-  CampusName,
-  CourseSubject,
-  FacultyDirectoryItem,
-  LibraryResourceItem,
-  StudentProfile,
-} from '../types/portal';
-
-export const DEFAULT_STUDENT: StudentProfile = {
+export const DEFAULT_STUDENT = {
   firstName: 'Darwin',
   fullName: 'Darwin Magbual',
   email: 'magbualdarwin@gmail.com',
@@ -18,7 +8,7 @@ export const DEFAULT_STUDENT: StudentProfile = {
   semester: '2nd Semester, AY 2026–2027',
 };
 
-export const CAMPUS_GROUPS: CampusGroup[] = [
+export const CAMPUS_GROUPS = [
   {
     id: 'northern-cluster',
     label: 'Cluster I',
@@ -36,10 +26,7 @@ export const CAMPUS_GROUPS: CampusGroup[] = [
   },
 ];
 
-export const CAMPUS_METADATA: Record<
-  CampusName,
-  { provinceArea: string; focus: string; registrarCode: string }
-> = {
+export const CAMPUS_METADATA = {
   Jones: {
     provinceArea: 'Southern Isabela',
     focus: 'Agriculture, Forestry & Fisheries',
@@ -88,7 +75,7 @@ export const ISU_VISION_TEXT =
 export const ISU_MISSION_TEXT =
   'The Isabela State University is committed to develop lifelong and future-ready professionals empowered to become generators of knowledge and agents of positive change for the inclusive and sustainable transformation of communities and viable resource generation management through paramount SMART-green higher education experience.';
 
-export const ENROLLED_COURSES: CourseSubject[] = [
+export const ENROLLED_COURSES = [
   {
     id: 'course-1064',
     courseCode: '1064',
@@ -101,30 +88,10 @@ export const ENROLLED_COURSES: CourseSubject[] = [
     room: 'Academic Bldg, Rm 204',
     currentGrade: '1.50 (Prelim)',
     gradeComponents: [
-      {
-        term: 'Prelim Period',
-        weight: '25%',
-        score: '1.50',
-        status: 'Completed',
-      },
-      {
-        term: 'Midterm Period',
-        weight: '25%',
-        score: 'Pending',
-        status: 'In Progress',
-      },
-      {
-        term: 'Semi-Final Period',
-        weight: '25%',
-        score: '—',
-        status: 'Upcoming',
-      },
-      {
-        term: 'Final Period',
-        weight: '25%',
-        score: '—',
-        status: 'Upcoming',
-      },
+      { term: 'Prelim Period', weight: '25%', score: '1.50', status: 'Completed' },
+      { term: 'Midterm Period', weight: '25%', score: 'Pending', status: 'In Progress' },
+      { term: 'Semi-Final Period', weight: '25%', score: '—', status: 'Upcoming' },
+      { term: 'Final Period', weight: '25%', score: '—', status: 'Upcoming' },
     ],
   },
   {
@@ -138,35 +105,15 @@ export const ENROLLED_COURSES: CourseSubject[] = [
     room: 'Roxas Campus Grounds / Hall B',
     currentGrade: '1.25 (Prelim)',
     gradeComponents: [
-      {
-        term: 'Module 1: Civic Orientation',
-        weight: '25%',
-        score: '1.25',
-        status: 'Completed',
-      },
-      {
-        term: 'Module 2: Community Immersion Plan',
-        weight: '25%',
-        score: 'Pending',
-        status: 'In Progress',
-      },
-      {
-        term: 'Module 3: Field Implementation',
-        weight: '25%',
-        score: '—',
-        status: 'Upcoming',
-      },
-      {
-        term: 'Module 4: Reflection & Evaluation',
-        weight: '25%',
-        score: '—',
-        status: 'Upcoming',
-      },
+      { term: 'Module 1: Civic Orientation', weight: '25%', score: '1.25', status: 'Completed' },
+      { term: 'Module 2: Community Immersion Plan', weight: '25%', score: 'Pending', status: 'In Progress' },
+      { term: 'Module 3: Field Implementation', weight: '25%', score: '—', status: 'Upcoming' },
+      { term: 'Module 4: Reflection & Evaluation', weight: '25%', score: '—', status: 'Upcoming' },
     ],
   },
 ];
 
-export const APPLICATION_REQUIREMENTS: ApplicationRequirement[] = [
+export const APPLICATION_REQUIREMENTS = [
   {
     id: 'req-1',
     title: 'Admission Form & Student Profile Sheet',
@@ -197,7 +144,7 @@ export const APPLICATION_REQUIREMENTS: ApplicationRequirement[] = [
   },
 ];
 
-export const FACULTY_DIRECTORY: FacultyDirectoryItem[] = [
+export const FACULTY_DIRECTORY = [
   {
     id: 'fac-1',
     name: 'Prof. Elena R. Bautista',
@@ -224,7 +171,7 @@ export const FACULTY_DIRECTORY: FacultyDirectoryItem[] = [
   },
 ];
 
-export const LIBRARY_RESOURCES: LibraryResourceItem[] = [
+export const LIBRARY_RESOURCES = [
   {
     id: 'lib-1',
     title: 'Understanding the Self: Holistic Perspectives in Higher Education',

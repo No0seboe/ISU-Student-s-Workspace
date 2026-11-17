@@ -1,32 +1,24 @@
-import type { CourseSubject } from '../types/portal';
-
-export interface ValidationResult {
-  valid: boolean;
-  errors: Record<string, string>;
-}
-
-export function validateGmailAddress(email: string): boolean {
-  const trimmed = email.trim().toLowerCase();
+export function validateGmailAddress(email) {
+  const trimmed = String(email || '').trim().toLowerCase();
   if (!trimmed) return false;
   return /^[a-z0-9._%+-]+@gmail\.com$/.test(trimmed);
 }
 
-export function validateLoginForm(
-  email: string,
-  password: string
-): ValidationResult {
-  const errors: Record<string, string> = {};
-  const trimmedEmail = email.trim();
+export function validateLoginForm(email, password) {
+  const errors = {};
+  const trimmedEmail = String(email || '').trim();
+  const trimmedPassword = String(password || '').trim();
 
   if (!trimmedEmail) {
     errors.email = 'Please enter your given Gmail address.';
   } else if (!validateGmailAddress(trimmedEmail)) {
-    errors.email = 'Use a valid @gmail.com address (for example: Juandelacruz@gmail.com).';
+    errors.email =
+      'Use a valid @gmail.com address (for example: Juandelacruz@gmail.com).';
   }
 
-  if (!password.trim()) {
+  if (!trimmedPassword) {
     errors.password = 'Please enter your password.';
-  } else if (password.trim().length < 4) {
+  } else if (trimmedPassword.length < 4) {
     errors.password = 'Password must be at least 4 characters.';
   }
 
@@ -36,16 +28,16 @@ export function validateLoginForm(
   };
 }
 
-export function validateRecoveryForm(params: {
-  mobileNumber: string;
-  lrnLast4: string;
-  code: string;
-  requireCode?: boolean;
-}): ValidationResult {
-  const errors: Record<string, string> = {};
-  const digitsOnlyMobile = params.mobileNumber.replace(/\D/g, '');
-  const trimmedLrn = params.lrnLast4.trim();
-  const trimmedCode = params.code.trim();
+export function validateRecoveryForm({
+  mobileNumber,
+  lrnLast4,
+  code,
+  requireCode = true,
+}) {
+  const errors = {};
+  const digitsOnlyMobile = String(mobileNumber || '').replace(/\D/g, '');
+  const trimmedLrn = String(lrnLast4 || '').trim();
+  const trimmedCode = String(code || '').trim();
 
   if (!digitsOnlyMobile) {
     errors.mobileNumber = 'Mobile number is required.';
@@ -59,7 +51,7 @@ export function validateRecoveryForm(params: {
     errors.lrnLast4 = 'LRN suffix must be exactly 4 numeric digits.';
   }
 
-  if (params.requireCode !== false) {
+  if (requireCode !== false) {
     if (!trimmedCode) {
       errors.code = 'Enter the verification code sent to your mobile number.';
     } else if (!/^[A-Za-z0-9]{4,8}$/.test(trimmedCode)) {
@@ -73,26 +65,24 @@ export function validateRecoveryForm(params: {
   };
 }
 
-export function calculateTotalUnits(courses: CourseSubject[]): number {
+export function calculateTotalUnits(courses) {
   return courses.reduce((sum, course) => sum + course.units, 0);
 }
 
-export function calculateAverageProgress(courses: CourseSubject[]): number {
+export function calculateAverageProgress(courses) {
   if (courses.length === 0) return 0;
   const total = courses.reduce((sum, course) => sum + course.progressPercent, 0);
   return Math.round(total / courses.length);
 }
 
-export function filterCoursesByQuery(
-  courses: CourseSubject[],
-  query: string
-): CourseSubject[] {
-  const normalized = query.trim().toLowerCase();
+export function filterCoursesByQuery(courses, query) {
+  const normalized = String(query || '').trim().toLowerCase();
   if (!normalized) return courses;
   return courses.filter(
     (course) =>
       course.courseTitle.toLowerCase().includes(normalized) ||
-      (course.courseCode && course.courseCode.toLowerCase().includes(normalized)) ||
+      (course.courseCode &&
+        course.courseCode.toLowerCase().includes(normalized)) ||
       course.subjectTeacher.toLowerCase().includes(normalized)
   );
 }
