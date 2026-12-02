@@ -468,12 +468,16 @@ export const WorkstationApp: React.FC<WorkstationAppProps> = ({
     <>
       <div className="ws-sidebar-brand">
         <div className="ws-brand-left">
-          <div className="ws-brand-mark" aria-hidden="true">
-            ISU
+          <div className="ws-brand-mark">
+            <img
+              src="/assets/aistudio/images_cfb00dab.png"
+              alt="Isabela State University Official Seal"
+              referrerPolicy="no-referrer"
+            />
           </div>
           {(!data.sidebarCollapsed || isMobile) && (
             <div className="ws-brand-titles">
-              <span className="ws-brand-kicker">ISU-ROXAS</span>
+              <span className="ws-brand-kicker">ISU</span>
               <span className="ws-brand-name">WORKSTATION</span>
             </div>
           )}

@@ -177,19 +177,25 @@
 }
 
 .ws-brand-mark {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border-radius: 9999px;
-  background: var(--ws-accent);
-  color: var(--ws-accent-ink);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
+  background: rgba(255, 255, 255, 0.96);
+  padding: 2px;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   flex-shrink: 0;
-  box-shadow: 0 0 0 3px var(--ws-accent-soft);
+  box-shadow: 0 0 0 2.5px var(--ws-accent-soft);
+}
+
+.ws-brand-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 9999px;
+  display: block;
 }
 
 .ws-brand-titles {
