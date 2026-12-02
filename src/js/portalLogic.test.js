@@ -4,9 +4,11 @@ import {
   calculateAverageProgress,
   calculateTotalUnits,
   filterCoursesByQuery,
+  getDashboardStats,
   validateGmailAddress,
   validateLoginForm,
   validateRecoveryForm,
+  validateRegisterForm,
 } from './portalLogic.js';
 import { ENROLLED_COURSES } from './data.js';
 
@@ -28,6 +30,48 @@ test('validateLoginForm enforces Gmail and password rules', () => {
   assert.ok(nonGmail.errors.email);
 
   const valid = validateLoginForm('magbualdarwin@gmail.com', 'isu2026');
+  assert.equal(valid.valid, true);
+  assert.deepEqual(valid.errors, {});
+});
+
+test('validateRegisterForm enforces name, unique Gmail, student number, program, and matching password', () => {
+  const invalid = validateRegisterForm({
+    fullName: 'A',
+    email: 'juan@yahoo.com',
+    studentNumber: '12',
+    program: '',
+    password: '123',
+    confirmPassword: '456',
+  });
+  assert.equal(invalid.valid, false);
+  assert.ok(invalid.errors.fullName);
+  assert.ok(invalid.errors.email);
+  assert.ok(invalid.errors.studentNumber);
+  assert.ok(invalid.errors.program);
+  assert.ok(invalid.errors.password);
+  assert.ok(invalid.errors.confirmPassword);
+
+  const duplicate = validateRegisterForm({
+    fullName: 'Juan Dela Cruz',
+    email: 'juandelacruz@gmail.com',
+    studentNumber: '2026-04182',
+    program: 'BS Information Technology',
+    password: 'password123',
+    confirmPassword: 'password123',
+    existingEmails: ['Juandelacruz@gmail.com'],
+  });
+  assert.equal(duplicate.valid, false);
+  assert.ok(duplicate.errors.email);
+
+  const valid = validateRegisterForm({
+    fullName: 'Juan Dela Cruz',
+    email: 'juandelacruz@gmail.com',
+    studentNumber: '2026-04182',
+    program: 'BS Information Technology',
+    password: 'password123',
+    confirmPassword: 'password123',
+    existingEmails: ['other@gmail.com'],
+  });
   assert.equal(valid.valid, true);
   assert.deepEqual(valid.errors, {});
 });
@@ -55,6 +99,11 @@ test('validateRecoveryForm checks mobile number, 4-digit LRN, and verification c
 test('course unit and progress calculations match enrolled subjects', () => {
   assert.equal(calculateTotalUnits(ENROLLED_COURSES), 6);
   assert.equal(calculateAverageProgress(ENROLLED_COURSES), 25);
+  assert.deepEqual(getDashboardStats(ENROLLED_COURSES), {
+    subjectCount: 2,
+    totalUnits: 6,
+    averageProgress: 25,
+  });
 });
 
 test('filterCoursesByQuery matches course code and title', () => {
@@ -66,3 +115,4 @@ test('filterCoursesByQuery matches course code and title', () => {
   assert.equal(byTitle.length, 1);
   assert.equal(byTitle[0].courseTitle, 'NSTP 2 CWTS/LTS/MS');
 });
+

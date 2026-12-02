@@ -28,6 +28,79 @@ export function validateLoginForm(email, password) {
   };
 }
 
+export function validateRegisterForm({
+  fullName,
+  email,
+  studentNumber,
+  program,
+  password,
+  confirmPassword,
+  existingEmails = [],
+}) {
+  const errors = {};
+  const trimmedName = String(fullName || '').trim();
+  const trimmedEmail = String(email || '').trim().toLowerCase();
+  const trimmedStudentNo = String(studentNumber || '').trim();
+  const trimmedProgram = String(program || '').trim();
+  const trimmedPassword = String(password || '').trim();
+  const trimmedConfirm = String(confirmPassword || '').trim();
+
+  if (!trimmedName) {
+    errors.fullName = 'Please enter your full name.';
+  } else if (trimmedName.length < 2) {
+    errors.fullName = 'Full name must be at least 2 characters.';
+  } else if (trimmedName.length > 100) {
+    errors.fullName = 'Full name must be 100 characters or fewer.';
+  }
+
+  if (!trimmedEmail) {
+    errors.email = 'Please enter your university Gmail address.';
+  } else if (!validateGmailAddress(trimmedEmail)) {
+    errors.email =
+      'Use a valid @gmail.com address (for example: Juandelacruz@gmail.com).';
+  } else if (
+    Array.isArray(existingEmails) &&
+    existingEmails.some(
+      (item) => String(item || '').trim().toLowerCase() === trimmedEmail
+    )
+  ) {
+    errors.email =
+      'An account with this Gmail already exists. Sign in instead.';
+  }
+
+  if (!trimmedStudentNo) {
+    errors.studentNumber = 'Please enter your student number.';
+  } else if (!/^[A-Za-z0-9-]{4,24}$/.test(trimmedStudentNo)) {
+    errors.studentNumber =
+      'Use 4 to 24 letters, numbers, or hyphens (e.g. 2026-04182).';
+  }
+
+  if (!trimmedProgram) {
+    errors.program = 'Please enter your degree program.';
+  } else if (trimmedProgram.length < 2) {
+    errors.program = 'Program name must be at least 2 characters.';
+  } else if (trimmedProgram.length > 120) {
+    errors.program = 'Program name must be 120 characters or fewer.';
+  }
+
+  if (!trimmedPassword) {
+    errors.password = 'Please create a password.';
+  } else if (trimmedPassword.length < 6) {
+    errors.password = 'Password must be at least 6 characters.';
+  }
+
+  if (!trimmedConfirm) {
+    errors.confirmPassword = 'Please confirm your password.';
+  } else if (trimmedConfirm !== trimmedPassword) {
+    errors.confirmPassword = 'Passwords do not match.';
+  }
+
+  return {
+    valid: Object.keys(errors).length === 0,
+    errors,
+  };
+}
+
 export function validateRecoveryForm({
   mobileNumber,
   lrnLast4,
@@ -86,3 +159,12 @@ export function filterCoursesByQuery(courses, query) {
       course.subjectTeacher.toLowerCase().includes(normalized)
   );
 }
+
+export function getDashboardStats(courses) {
+  return {
+    subjectCount: courses.length,
+    totalUnits: calculateTotalUnits(courses),
+    averageProgress: calculateAverageProgress(courses),
+  };
+}
+

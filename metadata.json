@@ -1,6 +1,6 @@
 {
   "name": "ISU-ROXAS ENROLLMENT",
   "description": "Enrollment and student portal for Isabela State University — Roxas Campus featuring student login, account recovery, campus selection, institutional vision & mission, and grades & schedule tracking.",
-  "requestFramePermissions": [],
-  "majorCapabilities": []
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
